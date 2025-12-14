@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrakiFy Pro - Complete Finance Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="glass">
+        <div class="nav-brand">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <span>TrakiFy Pro</span>
+        </div>
+        <div class="nav-actions">
+            <button class="icon-btn glass" id="themeBtn" title="Toggle Theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    ircle cx="12" cy="12"2" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                </svg>
+            </button>
+            <button class="icon-btn glass" id="statsBtn" title="Statistics">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+            </button>
+            <button class="icon-btn glass" id="exportBtn" title="Export">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="stats-grid">
+            <div class="stat-card glass">
+                <div class="stat-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="19" x2="12" y2="5"></line>
+                        <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <p>Total Income</p>
+                    <h3 id="totalIncome">₹0</h3>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon red">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <p>Total Expenses</p>
+                    <h3 id="totalExpenses">₹0</h3>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                </div>
+                <div>
+                    <p>Net Balance</p>
+                    <h3 id="netBalance">₹0</h3>
+                </div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        ircle cx="12" cy="8"8" r="7"></circle>
+                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                    </svg>
+                </div>
+                <div>
+                    <p>Savings Goal</p>
+                    <h3 id="savingsProgress">₹0</h3>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="panel glass">
+                    <h3>Quick Add</h3>
+                    <div class="tabs">
+                        <button class="tab active" data-tab="expense">Expense</button>
+                        <button class="tab" data-tab="income">Income</button>
+                    </div>
+
+                    <form id="transactionForm" class="tab-content active" data-content="expense">
+                        <input type="text" id="title" placeholder="Title" required>
+                        <input type="number" id="amount" placeholder="Amount" step="0.01" required>
+                        <select id="category" required>
+                            <option value="Food">🍔 Food</option>
+                            <option value="Transport">🚗 Transport</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Bills">💡 Bills</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Health">💊 Health</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Other">📌 Other</option>
+                        </select>
+                        <input type="date" id="date" required>
+                        <textarea id="notes" placeholder="Notes (optional)" rows="2"></textarea>
+                        
+                        <label class="file-upload glass">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                            </svg>
+                            <span id="fileName">Attach Receipt</span>
+                            <input type="file" id="receipt" accept="image/*">
+                        </label>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="recurring">
+                            <label for="recurring">Recurring (Monthly)</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Add Expense</button>
+                    </form>
+
+                    <form id="incomeForm" class="tab-content" data-content="income">
+                        <input type="text" id="incomeTitle" placeholder="Source" required>
+                        <input type="number" id="incomeAmount" placeholder="Amount" step="0.01" required>
+                        <select id="incomeCategory" required>
+                            <option value="Salary">💰 Salary</option>
+                            <option value="Freelance">💼 Freelance</option>
+                            <option value="Business">🏢 Business</option>
+                            <option value="Investment">📈 Investment</option>
+                            <option value="Gift">🎁 Gift</option>
+                            <option value="Other">💵 Other</option>
+                        </select>
+                        <input type="date" id="incomeDate" required>
+                        <textarea id="incomeNotes" placeholder="Notes" rows="2"></textarea>
+                        <button type="submit" class="btn-primary">Add Income</button>
+                    </form>
+                </div>
+
+                <div class="panel glass">
+                    <h3>Savings Goal</h3>
+                    <input type="text" id="goalName" placeholder="Goal name">
+                    <input type="number" id="goalAmount" placeholder="Target amount" step="100">
+                    <button id="setGoalBtn" class="btn-secondary">Set Goal</button>
+                    <div id="goalProgress" class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p id="goalText"></p>
+                </div>
+
+                <div class="panel glass">
+                    <h3>Bill Reminders</h3>
+                    <input type="text" id="reminderName" placeholder="Bill name">
+                    <input type="number" id="reminderAmount" placeholder="Amount">
+                    <input type="date" id="reminderDate">
+                    <button id="addReminderBtn" class="btn-secondary">Add Reminder</button>
+                    <div id="remindersList"></div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="panel glass">
+                    <div class="panel-header">
+                        <h3>Transactions</h3>
+                        <div class="filters">
+                            <select id="filterType">
+                                <option value="all">All</option>
+                                <option value="expense">Expenses</option>
+                                <option value="income">Income</option>
+                            </select>
+                            <select id="filterCategory">
+                                <option value="">All Categories</option>
+                            </select>
+                            <input type="text" id="searchBox" placeholder="Search...">
+                            <button class="btn-danger" id="clearBtn">Clear All</button>
+                        </div>
+                    </div>
+                    <div id="transactionsList"></div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="panel glass">
+                        <h3>Category Breakdown</h3>
+                        <div id="categoryChart"></div>
+                    </div>
+                    <div class="panel glass">
+                        <h3>Weekly Overview</h3>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content glass">
+            <button class="modal-close">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
